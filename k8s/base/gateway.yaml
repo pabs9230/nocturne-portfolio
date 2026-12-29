@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: gateway
+spec:
+    selector:
+        matchLabels:
+            app: gateway
+    template:
+        metadata:
+            labels:
+                app: gateway
+        spec:
+            automountServiceAccountToken: false
+            containers:
+                - name: gateway
+                  image: caddy:2-alpine
+                  envFrom:
+                      - configMapRef:
+                            name: gateway-hosts
+                  volumeMounts:
+                      - name: config
+                        mountPath: /etc/caddy
+                      - name: certificates
+                        mountPath: /data
+            volumes:
+                - name: config
+                  configMap:
+                      name: gateway-config
+                - name: certificates
+                  persistentVolumeClaim:
+                      claimName: gateway-certificates
+---
+apiVersion: v1
+kind: Service
+metadata:
+    name: gateway
+spec:
+    type: LoadBalancer
+    selector:
+        app: gateway
+    ports:
+        - name: http
+          port: 80
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: gateway-certificates
+spec:
+    accessModes: [ReadWriteOnce]
+    resources:
+        requests:
+            storage: 100Mi

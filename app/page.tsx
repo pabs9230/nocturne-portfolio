@@ -417,12 +417,14 @@ export default function Page() {
   }, []);
 
   const openNode = (node: Node) => {
-    const url = `https://${node.subdomain}.${process.env.NEXT_PUBLIC_ROOT_PORTFOLIO_URL}`;
     setActiveNodeId(node.id);
     // clear hovered preview when navigating from mobile preview
     setHoveredNodeId("");
     if (typeof window !== "undefined") {
-      window.open(url, "_blank");
+      const rootHost = window.location.host.replace(/^(dev|www)\./, "");
+      // Devices on the local network enter by IP, where the portfolio is port 8081 and the game 8082.
+      const isLocalGame = window.location.port === "8081" && node.subdomain === "game";
+      window.open(isLocalGame ? `//${window.location.hostname}:8082` : `//${node.subdomain}.${rootHost}`, "_blank");
     }
   };
 
@@ -461,17 +463,17 @@ export default function Page() {
             initial={
               reduceMotion
                 ? { opacity: 1 }
-                : { opacity: 0, y: 12, scale: 0.996, filter: "blur(7px) saturate(110%)" }
+                : { opacity: 0, y: 12, scale: 0.996 }
             }
             animate={
               reduceMotion
                 ? { opacity: 1 }
-                : { opacity: 1, y: 0, scale: 1, filter: "blur(0px) saturate(100%)" }
+                : { opacity: 1, y: 0, scale: 1 }
             }
             exit={
               reduceMotion
                 ? { opacity: 1 }
-                : { opacity: 0, y: -10, scale: 1.004, filter: "blur(8px) saturate(112%)" }
+                : { opacity: 0, y: -10, scale: 1.004 }
             }
             transition={{ duration: reduceMotion ? 0.05 : 0.42, ease: [0.22, 0.9, 0.2, 1] }}
           >
@@ -617,7 +619,7 @@ export default function Page() {
           variants={reveal}
           initial={reduceMotion ? undefined : "hidden"}
           whileInView={reduceMotion ? undefined : "visible"}
-          viewport={{ once: false, amount: 0.12 }}
+          viewport={{ once: true, amount: 0.12 }}
         >
           <div className={styles.sectionHeader}>
             <p className={styles.eyebrow}>{copy.philosophyEyebrow}</p>
@@ -639,7 +641,7 @@ export default function Page() {
           variants={reveal}
           initial={reduceMotion ? undefined : "hidden"}
           whileInView={reduceMotion ? undefined : "visible"}
-          viewport={{ once: false, amount: 0.12 }}
+          viewport={{ once: true, amount: 0.12 }}
         >
           <div className={styles.sectionHeader}>
             <p className={styles.eyebrow}>{copy.servicesEyebrow}</p>
@@ -670,7 +672,7 @@ export default function Page() {
           variants={reveal}
           initial={reduceMotion ? undefined : "hidden"}
           whileInView={reduceMotion ? undefined : "visible"}
-          viewport={{ once: false, amount: 0.12 }}
+          viewport={{ once: true, amount: 0.12 }}
         >
           <div className={styles.sectionHeader}>
             <p className={styles.eyebrow}>{copy.principlesEyebrow}</p>
@@ -692,7 +694,7 @@ export default function Page() {
           variants={reveal}
           initial={reduceMotion ? undefined : "hidden"}
           whileInView={reduceMotion ? undefined : "visible"}
-          viewport={{ once: false, amount: 0.12 }}
+          viewport={{ once: true, amount: 0.12 }}
         >
           <div className={styles.sectionHeader}>
             <p className={styles.eyebrow}>{copy.techEyebrow}</p>
@@ -718,7 +720,7 @@ export default function Page() {
           variants={reveal}
           initial={reduceMotion ? undefined : "hidden"}
           whileInView={reduceMotion ? undefined : "visible"}
-          viewport={{ once: false, amount: 0.12 }}
+          viewport={{ once: true, amount: 0.12 }}
         >
           <div>
             <p className={styles.eyebrow}>{copy.contactEyebrow}</p>

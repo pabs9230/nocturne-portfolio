@@ -5,18 +5,22 @@
   z-index: 0;
   transform: translate3d(0, 0, 0) scale(1);
   transition: transform 360ms cubic-bezier(.2,.8,.2,1);
-  will-change: transform;
-  mix-blend-mode: screen;
-  filter: blur(88px) saturate(150%);
-  opacity: 1;
+  will-change: transform, translate;
+  animation: glowDrift 50s ease-in-out infinite alternate;
   background:
-    radial-gradient(58% 46% at 50% 40%, rgba(124,58,237,0.32), transparent 28%),
-    radial-gradient(48% 36% at 80% 72%, rgba(90,45,160,0.20), transparent 30%),
-    radial-gradient(60% 40% at 20% 28%, rgba(124,58,237,0.10), transparent 32%);
+    radial-gradient(20% 24% at 50% 40%, rgba(124,58,237,0.15), rgba(124,58,237,0.09) 40%, rgba(124,58,237,0.02) 80%, transparent),
+    radial-gradient(17% 23% at 80% 72%, rgba(90,45,160,0.08), rgba(90,45,160,0.05) 40%, rgba(90,45,160,0.01) 80%, transparent),
+    radial-gradient(22% 24% at 20% 28%, rgba(124,58,237,0.05), rgba(124,58,237,0.03) 40%, rgba(124,58,237,0.007) 80%, transparent);
+}
+
+@keyframes glowDrift {
+  from { translate: -60px -40px; }
+  to { translate: 60px 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fullGlow {
+    animation: none;
     transition: none;
     transform: none !important;
   }

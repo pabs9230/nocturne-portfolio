@@ -1,0 +1,30 @@
+resources:
+    - ../base
+configMapGenerator:
+    - name: gateway-hosts
+      namespace: nocturne
+      literals:
+          # Other devices never resolve .localhost to this machine, so they enter by IP, one port per app.
+          - DEV_HOSTS=http://dev.nocturne.localhost, http://:8081
+          - GAME_HOSTS=http://game.nocturne.localhost, http://:8082
+          - DND_HOSTS=http://dnd.nocturne.localhost, http://:8083
+patches:
+    - target:
+          kind: Service
+          name: gateway
+      patch: |
+          - op: add
+            path: /spec/ports/-
+            value:
+                name: dev
+                port: 8081
+          - op: add
+            path: /spec/ports/-
+            value:
+                name: game
+                port: 8082
+          - op: add
+            path: /spec/ports/-
+            value:
+                name: dnd
+                port: 8083

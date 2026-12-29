@@ -57,8 +57,7 @@
   padding: 6px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(8, 5, 16, 0.66);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 5, 16, 0.88);
   box-shadow: var(--shadow);
 }
 
@@ -86,7 +85,6 @@
   border-color: rgba(180, 140, 255, 0.85);
   box-shadow: var(--glow);
   background: rgba(124, 77, 255, 0.2);
-  animation: buttonPulse 1.8s ease-in-out infinite;
 }
 
 .flag {
@@ -114,7 +112,6 @@
     radial-gradient(42% 30% at 24% 22%, rgba(186, 113, 255, 0.14), rgba(186, 113, 255, 0) 70%),
     radial-gradient(34% 28% at 74% 18%, rgba(76, 206, 255, 0.12), rgba(76, 206, 255, 0) 72%),
     radial-gradient(48% 38% at 50% 86%, rgba(124, 77, 255, 0.12), rgba(124, 77, 255, 0) 75%);
-  filter: blur(12px);
   opacity: 0;
   animation: mysticSweep 460ms ease-out 1;
 }
@@ -139,11 +136,9 @@
   bottom: -6%;
   pointer-events: none;
   z-index: 1;
-  background: radial-gradient(60% 40% at 50% 30%, rgba(124,58,237,0.14), transparent 30%),
-    radial-gradient(40% 30% at 80% 70%, rgba(90,45,160,0.10), transparent 30%),
-    linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.35));
-  filter: blur(40px) saturate(130%);
-  mix-blend-mode: screen;
+  background:
+    radial-gradient(22% 22% at 50% 30%, rgba(124,58,237,0.09), rgba(124,58,237,0.03) 55%, transparent),
+    radial-gradient(17% 19% at 80% 70%, rgba(90,45,160,0.05), rgba(90,45,160,0.015) 55%, transparent);
   border-radius: 20px;
   opacity: 1;
 }
@@ -385,20 +380,15 @@
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: saturate(140%) contrast(110%);
   /* Layered neon outer glows to simulate black-light emission */
   text-shadow:
-    0 0 2px rgba(255,255,255,0.9),
-    0 0 8px rgba(196,125,255,0.95),
-    0 0 20px rgba(124,58,237,0.9),
-    0 8px 30px rgba(90,45,160,0.35),
-    0 0 60px rgba(124,58,237,0.45);
-  mix-blend-mode: screen;
-  /* subtle extra bloom using drop-shadow for stronger glow on dark backgrounds */
-  filter: saturate(150%) drop-shadow(0 8px 28px rgba(124,58,237,0.25));
-  /* Pulse animation (black-light neon effect) */
+    0 0 4px rgba(255,255,255,0.92),
+    0 0 11px rgba(196,125,255,0.92),
+    0 0 33px rgba(124,58,237,0.82);
+  filter: saturate(145%) contrast(112%);
+  /* Pulse only opacity: animating text-shadow or filter repaints the whole title every frame */
   animation: neonPulse var(--motion-duration-md) var(--motion-ease) infinite alternate;
-  will-change: transform, filter, text-shadow;
+  will-change: transform, opacity;
 }
 
 /* scanline effect across the hero title to give a black-light sheen */
@@ -409,10 +399,8 @@
   right: -10%;
   top: -30%;
   height: var(--neon-scan-height);
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0.06) 55%, rgba(255,255,255,0) 100%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.04), rgba(255,255,255,0));
   transform: translateY(-120%);
-  mix-blend-mode: screen;
-  filter: blur(6px) saturate(120%);
   pointer-events: none;
   z-index: 4;
   animation: scanline 5.6s linear infinite;
@@ -429,14 +417,8 @@
 }
 
 @keyframes neonPulse {
-  0% {
-    filter: saturate(120%) contrast(105%);
-    text-shadow: 0 0 2px rgba(255,255,255,0.9), 0 0 6px rgba(196,125,255,0.85), 0 0 18px rgba(124,58,237,0.7);
-  }
-  100% {
-    filter: saturate(170%) contrast(120%);
-    text-shadow: 0 0 6px rgba(255,255,255,0.95), 0 0 16px rgba(196,125,255,0.98), 0 0 48px rgba(124,58,237,0.95);
-  }
+  from { opacity: 0.86; }
+  to { opacity: 1; }
 }
 
 @keyframes scanline {
@@ -665,18 +647,6 @@
   }
 }
 
-@keyframes buttonPulse {
-  0% {
-    box-shadow: 0 0 10px rgba(124, 77, 255, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 18px rgba(124, 77, 255, 0.42);
-  }
-  100% {
-    box-shadow: 0 0 10px rgba(124, 77, 255, 0.2);
-  }
-}
-
 @media (max-width: 960px) {
   .mapGrid {
     grid-template-columns: 1fr;
@@ -827,9 +797,7 @@
   position: fixed;
   inset: -10% -10% -5% -10%;
   pointer-events: none;
-  mix-blend-mode: screen;
   opacity: 0.18;
-  filter: blur(44px) saturate(110%);
   background:
     radial-gradient(40% 35% at 25% 30%, rgba(137, 92, 255, 0.10) 0%, rgba(8, 4, 15, 0) 70%),
     radial-gradient(45% 40% at 70% 25%, rgba(75, 215, 255, 0.08) 0%, rgba(5, 3, 10, 0) 70%),

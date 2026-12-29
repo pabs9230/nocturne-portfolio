@@ -1,0 +1,36 @@
+resources:
+    - ../base
+configMapGenerator:
+    - name: gateway-hosts
+      namespace: nocturne
+      literals:
+          - DEV_HOSTS=dev.mawgrim.com
+          - GAME_HOSTS=game.mawgrim.com
+          - DND_HOSTS=dnd.mawgrim.com
+images:
+    - name: nocturne-portfolio
+      newName: ghcr.io/pabs9230/nocturne-portfolio
+      newTag: "1"
+    - name: living-dead-beat-client
+      newName: ghcr.io/pabs9230/living-dead-beat-client
+      newTag: "1"
+    - name: living-dead-beat-server
+      newName: ghcr.io/pabs9230/living-dead-beat-server
+      newTag: "1"
+    - name: tales-of-angeluz
+      newName: ghcr.io/pabs9230/tales-of-angeluz
+      newTag: "1"
+patches:
+    - target:
+          kind: Service
+          name: gateway
+      patch: |
+          - op: add
+            path: /spec/ports/-
+            value:
+                name: https
+                port: 443
+          # Keeps the real address of each visitor, the login limit of dnd needs it.
+          - op: add
+            path: /spec/externalTrafficPolicy
+            value: Local

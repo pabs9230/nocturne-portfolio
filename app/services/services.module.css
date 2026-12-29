@@ -10,9 +10,7 @@
   position: fixed;
   inset: -10% -10% -5% -10%;
   pointer-events: none;
-  mix-blend-mode: screen;
   opacity: 0.18;
-  filter: blur(44px) saturate(110%);
   background:
     radial-gradient(40% 35% at 25% 30%, rgba(137, 92, 255, 0.1) 0%, rgba(8, 4, 15, 0) 70%),
     radial-gradient(45% 40% at 70% 25%, rgba(75, 215, 255, 0.08) 0%, rgba(5, 3, 10, 0) 70%),
@@ -44,8 +42,7 @@
   padding: 6px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(8, 5, 16, 0.66);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 5, 16, 0.88);
   box-shadow: var(--shadow);
 }
 
@@ -73,7 +70,6 @@
   border-color: rgba(180, 140, 255, 0.85);
   box-shadow: var(--glow);
   background: rgba(124, 77, 255, 0.2);
-  animation: buttonPulse 1.8s ease-in-out infinite;
 }
 
 .flag {
@@ -101,7 +97,6 @@
     radial-gradient(42% 30% at 24% 22%, rgba(186, 113, 255, 0.14), rgba(186, 113, 255, 0) 70%),
     radial-gradient(34% 28% at 74% 18%, rgba(76, 206, 255, 0.12), rgba(76, 206, 255, 0) 72%),
     radial-gradient(48% 38% at 50% 86%, rgba(124, 77, 255, 0.12), rgba(124, 77, 255, 0) 75%);
-  filter: blur(12px);
   opacity: 0;
   animation: mysticSweep 460ms ease-out 1;
 }
@@ -528,18 +523,6 @@
   100% {
     opacity: 0;
     transform: scale(1.015);
-  }
-}
-
-@keyframes buttonPulse {
-  0% {
-    box-shadow: 0 0 10px rgba(124, 77, 255, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 18px rgba(124, 77, 255, 0.42);
-  }
-  100% {
-    box-shadow: 0 0 10px rgba(124, 77, 255, 0.2);
   }
 }
 

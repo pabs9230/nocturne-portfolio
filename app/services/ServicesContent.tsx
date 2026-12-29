@@ -649,17 +649,17 @@ export default function ServicesContent({ canonicalUrl }: ServicesContentProps) 
             initial={
               reduceMotion
                 ? { opacity: 1 }
-                : { opacity: 0, y: 12, scale: 0.996, filter: "blur(7px) saturate(110%)" }
+                : { opacity: 0, y: 12, scale: 0.996 }
             }
             animate={
               reduceMotion
                 ? { opacity: 1 }
-                : { opacity: 1, y: 0, scale: 1, filter: "blur(0px) saturate(100%)" }
+                : { opacity: 1, y: 0, scale: 1 }
             }
             exit={
               reduceMotion
                 ? { opacity: 1 }
-                : { opacity: 0, y: -10, scale: 1.004, filter: "blur(8px) saturate(112%)" }
+                : { opacity: 0, y: -10, scale: 1.004 }
             }
             transition={{ duration: reduceMotion ? 0.05 : 0.42, ease: [0.22, 0.9, 0.2, 1] }}
           >

@@ -1,0 +1,15 @@
+{$DEV_HOSTS} {
+	encode
+	reverse_proxy portfolio:3000
+}
+
+{$GAME_HOSTS} {
+	encode
+	reverse_proxy /ws game-server:4041
+	reverse_proxy game-client:80
+}
+
+{$DND_HOSTS} {
+	encode
+	reverse_proxy dnd:4050
+}

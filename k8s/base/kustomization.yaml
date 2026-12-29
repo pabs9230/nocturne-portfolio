@@ -1,0 +1,11 @@
+namespace: nocturne
+resources:
+    - namespace.yaml
+    - gateway.yaml
+    - portfolio.yaml
+    - game.yaml
+    - dnd.yaml
+configMapGenerator:
+    - name: gateway-config
+      files:
+          - Caddyfile

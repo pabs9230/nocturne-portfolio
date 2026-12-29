@@ -1,0 +1,6 @@
+.git
+.github
+.next
+.env*
+node_modules
+k8s

@@ -870,17 +870,17 @@ export default function BlackLionLanding({ canonicalUrl, contactEmailUrl }: Blac
             initial={
               reduceMotion
                 ? { opacity: 1 }
-                : { opacity: 0, y: 10, scale: 0.996, filter: "blur(7px) saturate(108%)" }
+                : { opacity: 0, y: 10, scale: 0.996 }
             }
             animate={
               reduceMotion
                 ? { opacity: 1 }
-                : { opacity: 1, y: 0, scale: 1, filter: "blur(0px) saturate(100%)" }
+                : { opacity: 1, y: 0, scale: 1 }
             }
             exit={
               reduceMotion
                 ? { opacity: 1 }
-                : { opacity: 0, y: -8, scale: 1.004, filter: "blur(8px) saturate(112%)" }
+                : { opacity: 0, y: -8, scale: 1.004 }
             }
             transition={{ duration: reduceMotion ? 0.05 : 0.4, ease: [0.22, 0.9, 0.2, 1] }}
           >
@@ -931,11 +931,12 @@ export default function BlackLionLanding({ canonicalUrl, contactEmailUrl }: Blac
                         className={`${styles.heroCarouselSlide} ${index === activeHeroSlide ? styles.heroCarouselSlideActive : ""}`}
                         aria-hidden={index !== activeHeroSlide}
                       >
-                        <img
+                        <Image
                           src={slide.src}
                           alt={lang === "es" ? slide.altEs : slide.altEn}
+                          fill
+                          sizes="(max-width: 1160px) 100vw, 1160px"
                           loading={index === 0 ? "eager" : "lazy"}
-                          decoding="async"
                         />
                       </div>
                     ))}
