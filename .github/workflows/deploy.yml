@@ -1,0 +1,38 @@
+name: Deploy
+on:
+    push:
+        branches: [main]
+concurrency: deploy
+permissions:
+    contents: read
+    packages: write
+env:
+    IMAGE: ghcr.io/pabs9230/nocturne-portfolio
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+            - name: Build
+              run: docker build -t "$IMAGE:main" -t "$IMAGE:$GITHUB_SHA" .
+            - name: Publish
+              env:
+                  TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+                  docker push --all-tags "$IMAGE"
+            - name: Deploy
+              env:
+                  HOST: ${{ secrets.DEPLOY_HOST }}
+                  KEY: ${{ secrets.DEPLOY_KEY }}
+                  KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+              run: |
+                  umask 077
+                  mkdir -p ~/.ssh
+                  echo "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+                  echo "$KEY" > ~/.ssh/deploy_key
+                  kubectl kustomize k8s/prod > "$RUNNER_TEMP/cluster.yaml"
+                  ssh -T -i ~/.ssh/deploy_key "deploy@$HOST" < "$RUNNER_TEMP/cluster.yaml"
+            - name: Check the site
+              run: curl -fsS -o /dev/null --retry 12 --retry-delay 5 --retry-all-errors https://dev.mawgrim.com
